@@ -29,7 +29,7 @@ public class ScannerLien {
             return new ScanResult("danger", "Lien sans domaine valide");
         }
 
-        String host = uri.getHost().toLowerCase();
+        String host = link.toLowerCase().trim();
 
         if (!"https".equalsIgnoreCase(uri.getScheme())) {
             return new ScanResult("warning", "Lien non sécurisé EVITEZ D'Y ENTRER VOS INFORMATIONS PERSONNELLE");
@@ -56,7 +56,7 @@ public class ScannerLien {
         String[] raccourcies = {
             "bit.ly", "tinyurl", "t.co",
             "cutt.ly", "gratuit", "promo",
-            ".buzz"
+            ".buzz", ".top", ".ml", ".ga", ".cf"
         };
         for (String r : raccourcies){
             if (host.contains(r)) {
