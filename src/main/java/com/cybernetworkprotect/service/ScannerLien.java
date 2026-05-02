@@ -29,7 +29,7 @@ public class ScannerLien {
             return new ScanResult("danger", "Lien sans domaine valide");
         }
 
-        String host = link.toLowerCase().trim();
+        String host = link.toLowerCase();
 
         if (!"https".equalsIgnoreCase(uri.getScheme())) {
             return new ScanResult("warning", "Lien non sécurisé EVITEZ D'Y ENTRER VOS INFORMATIONS PERSONNELLE");
