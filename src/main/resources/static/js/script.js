@@ -13,7 +13,10 @@ function initMessageScan() {
         const resultDiv = document.getElementById("messageResult");
         if (!input || !resultDiv) return;
         const message = input.value.trim();
-        if (!message) return;
+        if (!message) {
+            showError(resultDiv, "Veuillez entrer un message à analyser. ");
+            return;
+        }
         showLoading(resultDiv);
         try {
             const response = await fetch("/scan/message", {
@@ -42,7 +45,10 @@ function initLinkScan() {
         const resultDiv = document.getElementById("linkResult");
         if (!input || !resultDiv) return;
         const link = input.value.trim();
-        if (!link) return;
+        if (!link) {
+            showError(resultDiv, "Veuillez entrer un lien lien à anlyser. ");
+            return;
+        }
         showLoading(resultDiv);
         try {
             const response = await fetch("/scan/link", {

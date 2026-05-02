@@ -9,11 +9,15 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 
 @RestController
 @RequestMapping("/scan")
 public class MainController {
 
+    private static final Logger logger = LoggerFactory.getLogger(MainController.class);
     private final ScannerLien scannerLien;
     private final ScannerMessage scannermessage;
 
@@ -23,7 +27,34 @@ public class MainController {
     }
 
 
-    /*@PostMapping("/analyze")
+
+    
+    @PostMapping("/link")
+    public ScanResult scanLink(@RequestBody ScanRequest request) {
+        
+        String link = request.getText();
+        /*logger pour chaque analyse de lien */
+        logger.info("Analyse du lien reçu : {}", link);
+        ScanResult result = scannerLien.scan(link);
+
+        logger.info("Resultat de l'analyse du lien : level = {}, message = {}", result.getLevel(), result.getMessage());
+        return result;
+
+    }
+
+    @PostMapping("/message")
+    public ScanResult scanMessage(@RequestBody ScanRequest request) {
+
+        String message = request.getText();
+        /*logger pour chaque analyse de message */
+        logger.info("Analyse du message reçu : {}", message);
+        ScanResult result = scannermessage.analyze(message);
+
+        logger.info("Resultat de l'analyse du message : level = {}, message = {}", result.getLevel(), result.getMessage());
+        return result;
+    }
+    
+        /*@PostMapping("/analyze")
     @ResponseBody
     public ScanResult analyze(@RequestBody ScanRequest request) {
         String text = request.getText();
@@ -37,18 +68,5 @@ public class MainController {
 
         return scannerLien.scan(link);
     }*/
-    
-    @PostMapping("/link")
-    public ScanResult scanLink(@RequestBody ScanRequest request) {
-        
-        return scannerLien.scan(request.getText());
-    }
-
-    @PostMapping("/message")
-    public ScanResult scanMessage(@RequestBody ScanRequest request) {
-        
-        return scannermessage.analyze(request.getText());
-    }
-    
-    
 }
+
